@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Website - SPU SIT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="https://sitspu.com/img/Logo%20SPU%20SIT_Color.png" alt="Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="movieDropdown" role="button" data-bs-toggle="dropdown">ภาพยนตร์</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="openMovieDetails('movie1')">ล้วงลับเวทีลวง</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="openMovieDetails('movie2')">เซลล์ขยันพันธุ์เดือด</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="openMovieDetails('movie3')">Gundam Seed Freedom</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#about">เกี่ยวกับเรา</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">ติดต่อเรา</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="banner" style="
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                      url('https://www.playinone.com/wp-content/uploads/2021/05/Netflixs-Fantasy-Thriller-Girl-From-Nowhere-S2-Gets-A-Release-Date-e1620384676942-1130x580.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+">
+    <div class="text-center text-white">
+        <h1 class="display-3 fw-bold" style="text-shadow: 2px 2px 10px rgba(0,0,0,0.8);">
+            สัมผัสโลกของภาพยนตร์สุดมันส์
+        </h1>
+    </div>
+</header>
+
+    <section class="container py-5">
+        <h2 class="text-center mb-5">รายการภาพยนตร์</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm movie-card">
+                    <img src="https://files.thaiware.site/movie/2025-02/images-poster/250211120443XZ8.jpg" class="card-img-top" alt="Movie 1">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">ล้วงลับเวทีลวง</h5>
+                        <button class="btn btn-primary" onclick="openMovieDetails('movie1')">ดูรายละเอียด</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm movie-card">
+                    <img src="https://thumbor.4gamers.com.tw/sAW4n7JA-Ck6Lb2ewzvns2Bqs44=/adaptive-fit-in/1600x1600/filters:format(avif):quality(60):no_upscale()/https%3A%2F%2Fimg.4gamers.com.tw%2Fckfinder-th%2Fimage2%2Fauto%2F2024-08%2F%E3%80%907%E6%9C%8811%E6%97%A5%E6%9C%A8%E6%9C%9D7%E6%99%82-%E8%A7%A3%E7%A6%81%E3%80%91%E3%80%8E%E3%81%AF%E3%81%9F%E3%82%89%E3%81%8F%E7%B4%B0%E8%83%9E%E3%80%8F%E3%83%9B%E3%82%9A%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%92%E3%82%99%E3%82%B7%E3%82%99%E3%83%A5%E3%82%A2%E3%83%AB0711-240801-164423.jpg%3FversionId%3D9ud9kctwXsoa.phr.mz7gKJyubdQfoj7" class="card-img-top" alt="Movie 2">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">เซลล์ขยันพันธุ์เดือด</h5>
+                        <button class="btn btn-primary" onclick="openMovieDetails('movie2')">ดูรายละเอียด</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm movie-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/c/cd/Seedfreedomvisual.jpg" class="card-img-top" alt="Movie 3">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Gundam Seed Freedom</h5>
+                        <button class="btn btn-primary" onclick="openMovieDetails('movie3')">ดูรายละเอียด</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="movieModal" class="modal-custom">
+        <div class="modal-custom-content shadow-lg">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="row g-0">
+                <div class="col-md-5">
+                    <img id="modalImg" src="" alt="Movie" class="img-fluid rounded-start h-100" style="object-fit: cover;">
+                </div>
+                <div class="col-md-7 p-4">
+                    <h2 id="modalTitle" class="fw-bold text-dark"></h2>
+                    <p><strong>ผู้กำกับ:</strong> <span id="modalDirector"></span></p>
+                    <p><strong>นักแสดงนำ:</strong> <span id="modalCast"></span></p>
+                    <hr>
+                    <h5>เนื้อเรื่องย่อ</h5>
+                    <p id="modalSynopsis" class="text-muted"></p>
+                    <div class="text-end mt-4">
+                        <button class="btn btn-secondary" onclick="closeModal()">ปิดหน้าต่าง</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="about" class="py-5 bg-white">
+        <div class="container">
+            <h2 class="text-center mb-4">เกี่ยวกับเรา</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center">
+                    <p>ยินดีต้อนรับสู่ Movie World โดย SPU SIT เราคือศูนย์รวมข้อมูลภาพยนตร์ที่ใหญ่ที่สุด รวบรวมข้อมูลที่คุณต้องการทราบไว้ในที่เดียว</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-5 bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm p-4">
+                        <h2 class="text-center mb-4">ติดต่อเรา</h2>
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <label class="form-label">ชื่อ-นามสกุล</label>
+                                <input type="text" class="form-control" id="userName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">อีเมล</label>
+                                <input type="email" class="form-control" id="userEmail" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">ข้อความ</label>
+                                <textarea class="form-control" rows="4" id="userMessage"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-success w-100">ส่งข้อมูล</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4 text-center">
+        <div class="container">
+            <p class="mb-3">© 2025 Movie By 68103024</p>
+            <div class="social-icons">
+                <a href="https://facebook.com" class="text-white mx-2 fs-3"><i class="fab fa-facebook"></i></a>
+                <a href="https://instagram.com" class="text-white mx-2 fs-3"><i class="fab fa-instagram"></i></a>
+                <a href="https://line.me" class="text-white mx-2 fs-3"><i class="fab fa-line"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
